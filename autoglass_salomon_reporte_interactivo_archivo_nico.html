@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoGlass Salomon · Reporte Social Media Nov–Dic 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Chart.js para gráficos interactivos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      .no-print { display: none !important; }
+      .panel { display: block !important; page-break-after: always; }
+      .panel:last-child { page-break-after: auto; }
+      body { background: #FFFFFF !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F4F7FB] text-[#0F1E33] antialiased overflow-x-hidden">
+
+  <!-- Barra superior fija con identidad AutoGlass Salomon -->
+  <header class="no-print sticky top-0 z-40 bg-[#051730] text-white border-b-2 border-[#F5C400] shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white p-0.5 ring-2 ring-[#F5C400] flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            id="headerLogo"
+            src="https://drive.google.com/thumbnail?id=1f4OIDd86KMdrrOkrwLxAdZwN0s41q-1_&sz=w400"
+            referrerPolicy="no-referrer"
+            alt="AutoGlass Salomon"
+            class="w-full h-full object-contain"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-black tracking-tight">AUTOGLASS <span class="text-[#F5C400]">SALOMON</span></div>
+          <div class="text-[10px] text-blue-200 font-semibold">Reporte Social Media · 1 nov – 30 dic 2026</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleAllView()"
+          id="viewToggleBtn"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition cursor-pointer"
+        >
+          Ver todo
+        </button>
+        <button
+          onclick="exportPdf()"
+          class="px-3.5 py-1.5 rounded-xl bg-[#F5C400] hover:bg-[#FFD326] text-[#051730] text-xs font-black shadow cursor-pointer"
+        >
+          Exportar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación por pestañas -->
+    <div class="bg-[#0A2B5B] border-t border-white/10 overflow-x-auto">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 py-2" id="tabNav">
+        <button data-tab="portada" class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-[#F5C400] text-[#051730] cursor-pointer">01 Portada</button>
+        <button data-tab="resumen" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">02 Resumen</button>
+        <button data-tab="facebook" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">03 Facebook</button>
+        <button data-tab="instagram" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">04 Instagram</button>
+        <button data-tab="pauta" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">05 Pauta Ads</button>
+        <button data-tab="contenido" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">06 Contenido</button>
+        <button data-tab="estrategia" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-blue-100 hover:bg-white/10 cursor-pointer">07 Estrategia</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- 01 PORTADA -->
+    <section id="panel-portada" class="panel">
+      <div class="rounded-3xl overflow-hidden shadow-2xl text-white" style="background: linear-gradient(135deg, #051730 0%, #0A2B5B 55%, #1565C0 100%);">
+        <div class="h-1.5 bg-[#F5C400]"></div>
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F5C400] text-[#051730] text-[11px] font-black uppercase tracking-wider mb-4">
+              Reporte Ejecutivo Social Media
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-4">
+              Aceleración Digital &amp; Meta Ads <span class="text-[#F5C400]">AutoGlass Salomon</span>
+            </h1>
+            <p class="text-sm sm:text-base text-blue-100 max-w-2xl leading-relaxed mb-6">
+              Comparativa auditada de <strong>Noviembre vs. Diciembre 2026</strong> en Facebook, Instagram y campaña activa <strong>WINDSHIELD REPLACEMENT</strong> (Fort Myers, Florida).
+            </p>
+            <div class="flex flex-wrap gap-3 text-xs text-blue-100/90 mb-6">
+              <span>• Período: 1 nov – 30 dic 2026</span>
+              <span>• Corte: 30 dic 2026</span>
+              <span>• Moneda: USD</span>
+            </div>
+            <button onclick="switchTab('resumen')" class="no-print px-5 py-3 rounded-xl bg-[#F5C400] hover:bg-[#FFD326] text-[#051730] font-extrabold text-sm shadow-lg cursor-pointer">
+              Ver Resumen Ejecutivo →
+            </button>
+          </div>
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="bg-white rounded-3xl p-6 border-4 border-[#F5C400] text-[#0A2B5B] text-center max-w-[260px] w-full shadow-xl">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black uppercase mb-3">
+                Pauta Activa · 2 días rest.
+              </span>
+              <div class="w-32 h-32 mx-auto rounded-full bg-white p-1 ring-4 ring-[#F4F7FB] overflow-hidden flex items-center justify-center">
+                <img
+                  src="https://drive.google.com/thumbnail?id=1f4OIDd86KMdrrOkrwLxAdZwN0s41q-1_&sz=w600"
+                  referrerPolicy="no-referrer"
+                  alt="AutoGlass Salomon Logo Oficial"
+                  class="w-full h-full object-contain"
+                  onerror="handleLogoFallback(this)"
+                />
+              </div>
+              <div class="mt-3 font-black text-base">AUTOGLASS SALOMON</div>
+              <div class="text-xs text-[#5A6B82] font-semibold">239.302.01.49 · SWFL</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 px-6 sm:px-10 pb-8 pt-2 border-t border-white/15">
+          <div class="rounded-2xl bg-white/10 p-4">
+            <div class="text-[11px] uppercase font-bold text-blue-100">Vistas Totales</div>
+            <div class="text-2xl sm:text-3xl font-black tabular-nums mt-1">47.692</div>
+            <div class="text-xs text-emerald-300 font-bold">+310,6% vs. nov</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4">
+            <div class="text-[11px] uppercase font-bold text-blue-100">Clics en Enlace</div>
+            <div class="text-2xl sm:text-3xl font-black tabular-nums mt-1">254</div>
+            <div class="text-xs text-emerald-300 font-bold">+330,5% vs. nov</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4">
+            <div class="text-[11px] uppercase font-bold text-blue-100">Conversaciones Ads</div>
+            <div class="text-2xl sm:text-3xl font-black tabular-nums mt-1">16</div>
+            <div class="text-xs text-[#F5C400] font-bold">CPL $15,19 USD</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4">
+            <div class="text-[11px] uppercase font-bold text-blue-100">Publicaciones</div>
+            <div class="text-2xl sm:text-3xl font-black tabular-nums mt-1">56</div>
+            <div class="text-xs text-emerald-300 font-bold">+64,7% vs. nov</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 RESUMEN -->
+    <section id="panel-resumen" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 02</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Resumen Ejecutivo (Facebook + Instagram)</h2>
+        <p class="text-sm text-[#5A6B82]">Totales nativos verificados excluyendo cross-posts duplicados (Nov 147 / Dic 354).</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#0A2B5B] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Visualizaciones Totales</div>
+          <div class="text-3xl font-black tabular-nums mt-1">47.692</div>
+          <div class="flex justify-between text-xs mt-2"><span class="text-[#5A6B82]">Nov: 11.615</span><span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">↑ +310,6%</span></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#1565C0] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Clics en Enlace</div>
+          <div class="text-3xl font-black tabular-nums mt-1">254</div>
+          <div class="flex justify-between text-xs mt-2"><span class="text-[#5A6B82]">Nov: 59 (FB 57 + IG 2)</span><span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">↑ +330,5%</span></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#F5C400] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Interacciones</div>
+          <div class="text-3xl font-black tabular-nums mt-1">142</div>
+          <div class="flex justify-between text-xs mt-2"><span class="text-[#5A6B82]">Nov: 100 (FB 5 + IG 95)</span><span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">↑ +42,0%</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-1">Visualizaciones: Noviembre vs. Diciembre</h3>
+          <p class="text-xs text-[#5A6B82] mb-3">Facebook total y vistas propias de Instagram</p>
+          <div class="h-64"><canvas id="chartViews"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-1">Acciones de Audiencia (FB + IG)</h3>
+          <p class="text-xs text-[#5A6B82] mb-3">Clics, interacciones, visitas al perfil y seguidores nuevos</p>
+          <div class="h-64"><canvas id="chartActions"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 FACEBOOK -->
+    <section id="panel-facebook" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 03</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Facebook: Canal de Escala y Tráfico</h2>
+        <p class="text-sm text-[#5A6B82]">Tiempo de reproducción: 3 min 7 s (nov) → 19 min 40 s (dic) (+531,0%).</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#1877F2] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Visualizaciones</div>
+          <div class="text-2xl font-black tabular-nums mt-1">42.804</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +342,5% (Nov: 9.674)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#0A2B5B] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Espectadores</div>
+          <div class="text-2xl font-black tabular-nums mt-1">19.712</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +308,4% (Nov: 4.827)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#F5C400] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Clics en Enlace</div>
+          <div class="text-2xl font-black tabular-nums mt-1">230</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +303,5% (Nov: 57)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#1877F2] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Reprod. 3 segundos</div>
+          <div class="text-2xl font-black tabular-nums mt-1">79</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +507,7% (Nov: 13)</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-3">Origen de Visualizaciones Facebook (Orgánico vs. Anuncios)</h3>
+        <div class="h-64"><canvas id="chartFbOrigin"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 04 INSTAGRAM -->
+    <section id="panel-instagram" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 04</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Instagram: Comunidad y Orgánico</h2>
+        <p class="text-sm text-[#5A6B82]">Vistas propias de Instagram: 4.888 (excluye 354 vistas cruzadas de Facebook).</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#E1306C] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Vistas Propias IG</div>
+          <div class="text-2xl font-black tabular-nums mt-1">4.888</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +151,8% (Nov: 1.941)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#0A2B5B] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Alcance</div>
+          <div class="text-2xl font-black tabular-nums mt-1">2,5 mil</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +377,2% (Nov: 517)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#F5C400] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Interacciones</div>
+          <div class="text-2xl font-black tabular-nums mt-1">110</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +15,8% (Nov: 95)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#E1306C] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Clics en Enlace</div>
+          <div class="text-2xl font-black tabular-nums mt-1">24</div>
+          <div class="text-xs text-emerald-700 font-bold mt-1">↑ +1,1 mil% (Nov: 2)</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-3">Desglose Solo Instagram (Orgánico vs. Anuncios)</h3>
+        <div class="h-64"><canvas id="chartIgOrigin"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 05 PAUTA ADS -->
+    <section id="panel-pauta" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 05</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Campaña Activa: WINDSHIELD REPLACEMENT</h2>
+        <p class="text-sm text-[#5A6B82]">2 dic – 31 dic 2026 · Gastado: US$243,02 de $250,00 USD (97,2% consumido).</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#F5C400] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Conversaciones</div>
+          <div class="text-2xl font-black tabular-nums mt-1">16</div>
+          <div class="text-xs text-[#5A6B82] mt-1">15,0% conv. clic→msg</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#0A2B5B] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Costo / Conv. (CPL)</div>
+          <div class="text-2xl font-black tabular-nums mt-1">$15,19</div>
+          <div class="text-xs text-[#5A6B82] mt-1">$243,02 ÷ 16</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#1565C0] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">Visualizaciones</div>
+          <div class="text-2xl font-black tabular-nums mt-1">17,5 mil</div>
+          <div class="text-xs text-[#5A6B82] mt-1">Espectadores: 8.936 (FL)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] border-t-4 border-t-[#F5C400] p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A6B82]">CTR Enlace</div>
+          <div class="text-2xl font-black tabular-nums mt-1">0,62%</div>
+          <div class="text-xs text-[#5A6B82] mt-1">107 clics · 4 reacciones</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-3">Público por Sexo</h3>
+          <div class="h-56"><canvas id="chartGender"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E2E8F2] p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-[#0A2B5B] mb-3">Top Ubicaciones Móviles (Florida)</h3>
+          <div class="space-y-3 text-xs">
+            <div><div class="flex justify-between font-bold mb-1"><span>Feed Facebook móvil</span><span>4.643</span></div><div class="h-2.5 bg-[#EEF3FA] rounded-full overflow-hidden"><div class="h-full bg-[#0A2B5B] rounded-full" style="width:100%"></div></div></div>
+            <div><div class="flex justify-between font-bold mb-1"><span>Marketplace móvil</span><span>1.648</span></div><div class="h-2.5 bg-[#EEF3FA] rounded-full overflow-hidden"><div class="h-full bg-[#1565C0] rounded-full" style="width:35.5%"></div></div></div>
+            <div><div class="flex justify-between font-bold mb-1"><span>facebook_reels_overlay</span><span>1.588</span></div><div class="h-2.5 bg-[#EEF3FA] rounded-full overflow-hidden"><div class="h-full bg-[#1565C0] rounded-full" style="width:34.2%"></div></div></div>
+            <div><div class="flex justify-between font-bold mb-1"><span>Facebook Reels móvil</span><span>1.076</span></div><div class="h-2.5 bg-[#EEF3FA] rounded-full overflow-hidden"><div class="h-full bg-[#2E86DE] rounded-full" style="width:23.2%"></div></div></div>
+            <div><div class="flex justify-between font-bold mb-1"><span>Feed Instagram móvil</span><span>451</span></div><div class="h-2.5 bg-[#EEF3FA] rounded-full overflow-hidden"><div class="h-full bg-[#F5C400] rounded-full" style="width:9.7%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONTENIDO -->
+    <section id="panel-contenido" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 06</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Contenido Destacado (Deduplicado)</h2>
+        <p class="text-sm text-[#5A6B82]">Los posts educativos paso a paso de Bárbara (ES/EN) lideran ambos meses.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#E2E8F2] overflow-x-auto shadow-sm">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-[#EEF3FA] text-[#5A6B82] uppercase text-[11px]">
+            <tr>
+              <th class="px-4 py-3">Publicación</th>
+              <th class="px-3 py-3">Mes</th>
+              <th class="px-3 py-3">Redes</th>
+              <th class="px-3 py-3 text-right">Vistas</th>
+              <th class="px-3 py-3 text-right">Likes</th>
+              <th class="px-3 py-3 text-right">ER%</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F2]" id="postsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 07 ESTRATEGIA -->
+    <section id="panel-estrategia" class="panel hidden space-y-5">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-[#0A2B5B] text-[#F5C400] text-[10px] font-black uppercase">Slide 07</span>
+        <h2 class="text-2xl font-black text-[#0A2B5B] mt-1">Plan Estratégico &amp; Simulador Enero 2027</h2>
+      </div>
+      <div class="rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background: linear-gradient(135deg, #051730 0%, #0A2B5B 65%, #1565C0 100%);">
+        <h3 class="text-lg font-black text-[#F5C400] mb-4">Simulador de Inversión (Meta Ads)</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Presupuesto Mensual (USD)</span>
+                <span class="text-[#F5C400] tabular-nums" id="budgetLabel">$500</span>
+              </div>
+              <input id="budgetRange" type="range" min="150" max="2000" step="50" value="500" oninput="updateSim()" class="w-full accent-[#F5C400] cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>CPL Objetivo (USD)</span>
+                <span class="text-[#F5C400] tabular-nums" id="cplLabel">$15,19</span>
+              </div>
+              <input id="cplRange" type="range" min="7" max="25" step="0.25" value="15.19" oninput="updateSim()" class="w-full accent-[#F5C400] cursor-pointer" />
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-[#F5C400] text-[#051730] p-4">
+              <div class="text-[10px] font-black uppercase">Conversaciones Proy.</div>
+              <div class="text-3xl font-black tabular-nums mt-1" id="simConv">33</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
+              <div class="text-[10px] font-bold uppercase text-blue-200">Vistas Est.</div>
+              <div class="text-2xl font-black tabular-nums mt-1" id="simViews">36.005</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
+              <div class="text-[10px] font-bold uppercase text-blue-200">Clics Est.</div>
+              <div class="text-2xl font-black tabular-nums mt-1" id="simClicks">220</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] text-blue-100/80 mt-4 pt-3 border-t border-white/15">
+          *Estimación lineal referencial basada en la campaña WINDSHIELD REPLACEMENT (US$243,02 · 17.500 vistas · 107 clics · 16 conv.).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#051730] text-blue-100/75 text-[11px] py-4 px-6 mt-12 text-center">
+    AutoGlass Salomon · Reporte consolidado desde Meta Business Suite &amp; Meta Ads Manager · 1 nov – 30 dic 2026
+  </footer>
+
+  <script>
+    // Respaldo de logotipo Drive -> lh3 -> SVG
+    function handleLogoFallback(img) {
+      const id = '1f4OIDd86KMdrrOkrwLxAdZwN0s41q-1_';
+      const step = Number(img.dataset.step || '0');
+      if (step === 0) {
+        img.dataset.step = '1';
+        img.src = `https://lh3.googleusercontent.com/d/${id}`;
+      } else if (step === 1) {
+        img.dataset.step = '2';
+        img.src = `https://drive.google.com/uc?export=view&id=${id}`;
+      } else {
+        img.parentElement.innerHTML = `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="#0A2B5B" stroke="#F5C400" stroke-width="5"/><text x="50" y="56" text-anchor="middle" fill="#F5C400" font-weight="900" font-size="22" font-family="Inter,sans-serif">AGS</text></svg>`;
+      }
+    }
+
+    // Navegación por pestañas
+    let showAll = false;
+    function switchTab(id) {
+      showAll = false;
+      document.getElementById('viewToggleBtn').textContent = 'Ver todo';
+      document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + id).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === id;
+        b.classList.toggle('bg-[#F5C400]', active);
+        b.classList.toggle('text-[#051730]', active);
+        b.classList.toggle('text-blue-100', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAllView() {
+      showAll = !showAll;
+      document.getElementById('viewToggleBtn').textContent = showAll ? 'Vista por slides' : 'Ver todo';
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', !showAll && p.id !== 'panel-portada'));
+    }
+
+    function exportPdf() {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('hidden'));
+      setTimeout(() => window.print(), 250);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Tabla de contenido destacado
+    const topPosts = [
+      { title: '¿Parabrisas roto? Guía paso a paso Bárbara (ES)', month: 'Nov 2026', nets: 'FB + IG', views: 479, likes: 32, com: 1, sh: 2 },
+      { title: 'Think your car is beyond saving? We can fix it', month: 'Dic 2026', nets: 'FB + IG', views: 267, likes: 3, com: 0, sh: 1 },
+      { title: 'Need a windshield replacement? Barbara step-by-step (EN)', month: 'Dic 2026', nets: 'FB + IG', views: 265, likes: 14, com: 0, sh: 2 },
+      { title: '¿Te está entrando agua por el parabrisas?', month: 'Dic 2026', nets: 'FB + IG', views: 227, likes: 6, com: 0, sh: 2 },
+      { title: 'Precisión en cada instalación: tu Jeep listo', month: 'Nov 2026', nets: 'IG', views: 190, likes: 11, com: 2, sh: 0 },
+      { title: 'The clearest view this Christmas is seeing your loved ones', month: 'Dic 2026', nets: 'FB + IG', views: 168, likes: 4, com: 0, sh: 2 },
+      { title: '¿Tu parabrisas nuevo a costo $0 con cobertura total?', month: 'Nov 2026', nets: 'IG', views: 141, likes: 2, com: 0, sh: 2 },
+      { title: 'A poorly installed rear windshield on your pick-up?', month: 'Nov 2026', nets: 'FB', views: 79, likes: 8, com: 0, sh: 0 }
+    ];
+    document.getElementById('postsTable').innerHTML = topPosts.map(p => {
+      const er = (((p.likes + p.com + p.sh) / p.views) * 100).toFixed(1).replace('.', ',');
+      return `<tr>
+        <td class="px-4 py-3 font-bold text-[#0A2B5B]">${p.title}</td>
+        <td class="px-3 py-3 text-[#5A6B82]">${p.month}</td>
+        <td class="px-3 py-3 font-bold text-[#1565C0]">${p.nets}</td>
+        <td class="px-3 py-3 text-right font-bold tabular-nums">${p.views.toLocaleString('es-ES')}</td>
+        <td class="px-3 py-3 text-right tabular-nums">${p.likes}</td>
+        <td class="px-3 py-3 text-right font-bold text-emerald-700 tabular-nums">${er}%</td>
+      </tr>`;
+    }).join('');
+
+    // Simulador
+    function updateSim() {
+      const budget = Number(document.getElementById('budgetRange').value);
+      const cpl = Number(document.getElementById('cplRange').value);
+      document.getElementById('budgetLabel').textContent = '$' + budget.toLocaleString('es-ES');
+      document.getElementById('cplLabel').textContent = '$' + cpl.toFixed(2).replace('.', ',');
+      document.getElementById('simConv').textContent = Math.max(1, Math.round(budget / cpl)).toLocaleString('es-ES');
+      document.getElementById('simViews').textContent = Math.round(budget * (17500 / 243.02)).toLocaleString('es-ES');
+      document.getElementById('simClicks').textContent = Math.round(budget * (107 / 243.02)).toLocaleString('es-ES');
+    }
+
+    // Gráficos Chart.js
+    const baseOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } };
+    new Chart(document.getElementById('chartViews'), {
+      type: 'bar',
+      data: {
+        labels: ['Facebook', 'Instagram (propia)'],
+        datasets: [
+          { label: 'Nov 2026', data: [9674, 1941], backgroundColor: '#94A3B8', borderRadius: 6 },
+          { label: 'Dic 2026', data: [42804, 4888], backgroundColor: ['#0A2B5B', '#E1306C'], borderRadius: 6 }
+        ]
+      },
+      options: baseOpts
+    });
+    new Chart(document.getElementById('chartActions'), {
+      type: 'bar',
+      data: {
+        labels: ['Clics', 'Interacciones', 'Visitas', 'Seguidores'],
+        datasets: [
+          { label: 'Nov 2026', data: [59, 100, 68, 18], backgroundColor: '#94A3B8', borderRadius: 6 },
+          { label: 'Dic 2026', data: [254, 142, 117, 8], backgroundColor: '#F5C400', borderRadius: 6 }
+        ]
+      },
+      options: baseOpts
+    });
+    new Chart(document.getElementById('chartFbOrigin'), {
+      type: 'bar',
+      data: {
+        labels: ['Noviembre 2026', 'Diciembre 2026'],
+        datasets: [
+          { label: 'Anuncios', data: [9512, 42288], backgroundColor: '#0A2B5B' },
+          { label: 'Orgánico', data: [162, 516], backgroundColor: '#F5C400' }
+        ]
+      },
+      options: { ...baseOpts, scales: { x: { stacked: true }, y: { stacked: true } } }
+    });
+    new Chart(document.getElementById('chartIgOrigin'), {
+      type: 'bar',
+      data: {
+        labels: ['Noviembre 2026', 'Diciembre 2026'],
+        datasets: [
+          { label: 'Orgánico', data: [1584, 1916], backgroundColor: '#F5C400' },
+          { label: 'Anuncios', data: [357, 2972], backgroundColor: '#E1306C' }
+        ]
+      },
+      options: { ...baseOpts, scales: { x: { stacked: true }, y: { stacked: true } } }
+    });
+    new Chart(document.getElementById('chartGender'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Hombres (72,5%)', 'Mujeres (26,8%)', 'No binario (0,7%)'],
+        datasets: [{ data: [72.5, 26.8, 0.7], backgroundColor: ['#0A2B5B', '#60A5FA', '#F5C400'] }]
+      },
+      options: baseOpts
+    });
+  </script>
+</body>
+</html>
